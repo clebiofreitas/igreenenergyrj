@@ -1,93 +1,92 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Zap, Sun, Smartphone, Shield, TrendingUp, Leaf, MessageCircle, ArrowRight } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowUpRight, ArrowRight, Zap, Sun, PlugZap, Smartphone, Droplets, ShieldCheck, Network, Menu, X, Plus, Leaf } from "lucide-react";
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import green from "@/assets/green.asset.json";
+import placas from "@/assets/placas.asset.json";
+import mob from "@/assets/mob.asset.json";
+import telecom from "@/assets/telecom.asset.json";
+import aqua from "@/assets/aqua.asset.json";
+import seguros from "@/assets/seguros.asset.json";
+import expansao from "@/assets/expansao.asset.json";
+import hero from "@/assets/hero.asset.json";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Clébio Freitas | Licenciado iGreen Energy" },
-      { name: "description", content: "Economize na conta de energia com Clébio Freitas, licenciado oficial iGreen Energy. Energia solar, telecom, seguros e empreendedorismo." },
-      { property: "og:title", content: "Clébio Freitas | Licenciado iGreen Energy" },
-      { property: "og:description", content: "Economia na conta de energia sem obras e sem investimento. Fale com Clébio Freitas." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
-  component: Index,
+  head: () => ({ meta: [
+    { title: "iGreen Energy | Soluções com Clébio Freitas" },
+    { name: "description", content: "Conheça o ecossistema iGreen com Clébio Freitas: energia, mobilidade elétrica, telefonia, água, proteção e oportunidades de licenciamento." },
+    { property: "og:title", content: "iGreen Energy | Soluções com Clébio Freitas" },
+    { property: "og:description", content: "Um ecossistema de soluções para transformar o seu dia a dia. Conheça as conexões iGreen." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
+  ] }), component: Index,
 });
 
-const services = [
-  { icon: Sun, t: "Energia Solar", d: "Até 15% de desconto na conta de luz, sem obras e sem investimento." },
-  { icon: Smartphone, t: "iGreen Telecom 5G", d: "Telefonia ultra veloz com benefícios exclusivos." },
-  { icon: Shield, t: "Seguro Auto", d: "Zero burocracia, cobertura em todo o Brasil." },
-  { icon: TrendingUp, t: "Mercado Livre", d: "Energia mais barata para empresas de médio e grande porte." },
-  { icon: Zap, t: "Clube de Benefícios", d: "Descontos em centenas de parceiros pelo app." },
-  { icon: Leaf, t: "Empreenda", d: "Torne-se licenciado e construa renda recorrente." },
+const solutions = [
+  { id: "conexao-green", title: "Conexão Green", category: "ENERGIA", description: "Conheça uma nova forma de economizar na conta de energia da sua casa ou empresa.", image: green.url, icon: Zap },
+  { id: "energia-solar", title: "Placas e Energia Solar", category: "GERAÇÃO SOLAR", description: "Soluções de geração solar para conectar o seu imóvel a uma energia mais sustentável.", image: placas.url, icon: Sun },
+  { id: "conexao-mob", title: "Conexão Mob", category: "MOBILIDADE", description: "Mobilidade elétrica e eletropostos. Uma conexão com o futuro dos seus caminhos.", image: mob.url, icon: PlugZap },
+  { id: "telefonia", title: "Telefonia", category: "CONECTIVIDADE", description: "Soluções de telefonia para manter você conectado ao que realmente importa.", image: telecom.url, icon: Smartphone },
+  { id: "conexao-aqua", title: "Conexão Aqua", category: "ÁGUA", description: "Conheça o bloqueador de ar para instalações hidráulicas no portal Conexão Aqua.", image: aqua.url, icon: Droplets, href: "https://wa-order-wizard.lovable.app" },
+  { id: "seguro-auto", title: "Seguro Auto", category: "PROTEÇÃO", description: "Soluções de proteção veicular para trazer mais tranquilidade ao seu dia a dia.", image: seguros.url, icon: ShieldCheck },
+  { id: "expansao-igreen", title: "Expansão iGreen", category: "OPORTUNIDADE", description: "Conheça o modelo de licenciamento e descubra novas possibilidades de empreender.", image: expansao.url, icon: Network },
 ];
-const stats = [["+1 mi", "clientes conectados"], ["+100 mil", "licenciados"], ["+R$ 300 mi", "economizados"], ["Brasil", "cobertura nacional"]];
-const steps = ["Envie sua conta de luz", "Análise gratuita em minutos", "Assine 100% digital", "Comece a economizar"];
-const wa = "https://wa.me/?text=" + encodeURIComponent("Olá Clébio! Quero economizar na conta de energia com a iGreen.");
+const nav = [["Soluções", "solucoes"], ["Sobre a iGreen", "sobre"], ["Seja um licenciado", "expansao"], ["Contato", "contato"]] as const;
 
+function Brand() {
+  return <div className="brand-text"><span>iGreen Energy</span><small>CLÉBIO FREITAS · LICENCIADO</small></div>;
+}
 function Index() {
-  return (
-    <div className="min-h-screen bg-background text-foreground overflow-hidden">
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/70 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
-          <div className="font-display text-xl font-bold">i<span className="text-primary">Green</span> <span className="text-sm font-normal text-muted-foreground">| Clébio Freitas</span></div>
-          <a href={wa} className="btn-glow hidden sm:inline-flex">Fale comigo</a>
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [selected, setSelected] = useState<(typeof solutions)[number] | null>(null);
+  const [contactOpen, setContactOpen] = useState(false);
+  useEffect(() => setReady(true), []);
+  return <div className="portal">
+    <a href="#conteudo" className="skip-link">Pular para o conteúdo</a>
+    <header className="portal-header">
+      <div className="container header-inner">
+        <a href="#inicio" aria-label="iGreen Energy — início"><Brand /></a>
+        <nav aria-label="Navegação principal" className="desktop-nav">{nav.map(([label, id]) => <a key={id} href={`#${id}`}>{label}</a>)}</nav>
+        <a className="button primary header-cta" href="#solucoes">Conheça as soluções <ArrowUpRight size={17} /></a>
+        <button className="menu-button" type="button" aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={menuOpen} aria-controls="menu-mobile" disabled={!ready} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
+      </div>
+      {menuOpen && <nav id="menu-mobile" aria-label="Navegação móvel" className="mobile-nav">{nav.map(([label, id]) => <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}>{label}<ArrowUpRight size={18} /></a>)}</nav>}
+    </header>
+    <main id="conteudo">
+      <section id="inicio" className="portal-hero container">
+        <div className="hero-copy">
+          <p className="eyebrow"><span className="status-dot" /> O FUTURO É FEITO DE CONEXÕES</p>
+          <h1>Um ecossistema de soluções para <span>transformar</span> o seu dia a dia.</h1>
+          <p className="hero-description">Conheça soluções em energia, mobilidade, conectividade, água e proteção. Tudo conectado a novas possibilidades.</p>
+          <div className="hero-actions"><a href="#solucoes" className="button primary">Conheça nossas soluções <ArrowUpRight size={20} /></a><a href="#expansao" className="button outline">Seja um licenciado <ArrowRight size={18} /></a></div>
+          <div className="representative"><div className="representative-avatar">CF</div><div><strong>Clébio Freitas</strong><span>Seu ponto de conexão com a iGreen Energy</span></div></div>
         </div>
-      </header>
-
-      <section className="relative grid-bg pt-36 pb-24">
-        <div className="glow-orb" />
-        <div className="relative mx-auto max-w-6xl px-5 text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-4 py-1 text-xs font-medium text-primary"><span className="h-2 w-2 animate-pulse rounded-full bg-primary" />Licenciado Oficial iGreen Energy</span>
-          <h1 className="font-display mt-6 text-4xl font-bold leading-tight sm:text-6xl">Energia limpa,<br /><span className="text-gradient">conta mais barata.</span></h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground">Sou <strong className="text-foreground">Clébio Freitas</strong>, e conecto você ao maior ecossistema de soluções sustentáveis do Brasil. Sem obras, sem investimento, 100% digital.</p>
-          <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <a href={wa} className="btn-glow"><MessageCircle className="h-5 w-5" /> Quero economizar</a>
-            <a href="#servicos" className="btn-outline">Conheça as soluções <ArrowRight className="h-4 w-4" /></a>
-          </div>
-        </div>
-      </section>
-
-      <section className="border-y border-border bg-card/50">
-        <div className="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-5 py-12 md:grid-cols-4">
-          {stats.map(([n, l]) => <div key={l} className="text-center"><div className="font-display text-3xl font-bold text-gradient">{n}</div><div className="mt-1 text-sm text-muted-foreground">{l}</div></div>)}
-        </div>
-      </section>
-
-      <section id="servicos" className="mx-auto max-w-6xl px-5 py-24">
-        <p className="text-sm font-semibold uppercase tracking-widest text-primary">Ecossistema</p>
-        <h2 className="font-display mt-2 text-3xl font-bold sm:text-4xl">Soluções que conectam pessoas e oportunidades</h2>
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map(({ icon: I, t, d }) => (
-            <div key={t} className="tech-card">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/15 text-primary"><I className="h-6 w-6" /></div>
-              <h3 className="font-display mt-5 text-xl font-semibold">{t}</h3>
-              <p className="mt-2 text-muted-foreground">{d}</p>
-            </div>
-          ))}
+        <div className="hero-visual">
+          <div className="orbit orbit-one" /><div className="orbit orbit-two" />
+          <img src={hero.url} alt="Imagem ilustrativa de usina solar cercada por natureza" width={440} height={440} fetchPriority="high" className="hero-photo" />
+          <div className="visual-top"><Leaf size={18} /> Tecnologia que conecta.</div>
+          <div className="visual-bottom"><span className="visual-icon"><Zap size={24} /></span><div><small>UM NOVO OLHAR PARA O FUTURO</small><strong>Mais conexões.<br />Novas possibilidades.</strong></div><ArrowUpRight size={25} /></div>
+          <span className="visual-plus"><Plus size={32} /></span>
         </div>
       </section>
-
-      <section className="grid-bg border-y border-border py-24">
-        <div className="mx-auto max-w-6xl px-5">
-          <h2 className="font-display text-center text-3xl font-bold sm:text-4xl">Como funciona</h2>
-          <div className="mt-12 grid gap-5 md:grid-cols-4">
-            {steps.map((s, i) => <div key={s} className="tech-card text-center"><div className="font-display text-5xl font-bold text-gradient">0{i + 1}</div><p className="mt-3 font-medium">{s}</p></div>)}
-          </div>
-        </div>
+      <div className="ecosystem-strip"><div className="container strip-inner">{["Energia", "Mobilidade", "Conectividade", "Água", "Proteção", "Oportunidades"].map(label => <span key={label}><Plus size={15} />{label}</span>)}</div></div>
+      <section id="solucoes" className="container section-space">
+        <div className="section-heading"><div><p className="eyebrow">NOSSAS SOLUÇÕES</p><h2>Diferentes necessidades.<br /><span>Um só ecossistema.</span></h2></div><p>Encontre a conexão certa para você,<br className="desktop-break" /> sua casa ou sua empresa.</p></div>
+        <div className="solutions-grid">{solutions.map((solution, i) => {
+          const Icon = solution.icon;
+          return <article className={`solution-card ${i === 6 ? "expansion-card" : ""}`} key={solution.id} data-vertical={solution.id}>
+            <div className="solution-image"><img src={solution.image} alt={`Imagem ilustrativa de ${solution.title}`} width={440} height={440} loading="lazy" /><span className="category">{solution.category}</span><span className="card-number">0{i+1}</span></div>
+            <div className="solution-content"><div className="solution-title"><Icon size={21} /><h3>{solution.title}</h3></div><p>{solution.description}</p>{"href" in solution ? <a href={solution.href} target="_blank" rel="noopener noreferrer" className="card-link" aria-label="Acessar portal Conexão Aqua">Acessar portal Aqua <ArrowUpRight size={19} /></a> : <button type="button" className="card-link" disabled={!ready} onClick={() => setSelected(solution)} aria-label={`Conhecer ${solution.title}`}>Conheça a solução <ArrowUpRight size={19} /></button>}</div>
+          </article>;
+        })}</div>
+        <p className="image-disclaimer">Imagens ilustrativas. Condições e disponibilidade de cada solução devem ser confirmadas.</p>
       </section>
-
-      <section className="mx-auto max-w-4xl px-5 py-24 text-center">
-        <h2 className="font-display text-3xl font-bold sm:text-5xl">Pronto para <span className="text-gradient">economizar?</span></h2>
-        <p className="mt-4 text-muted-foreground">Fale agora com Clébio Freitas e receba sua simulação gratuita.</p>
-        <a href={wa} className="btn-glow mt-8"><MessageCircle className="h-5 w-5" /> Chamar no WhatsApp</a>
-      </section>
-
-      <footer className="border-t border-border py-8 text-center text-sm text-muted-foreground">
-        © 2026 Clébio Freitas · Licenciado independente iGreen Energy
-      </footer>
-    </div>
-  );
+      <section id="sobre" className="about-section"><div className="container about-grid"><div><p className="eyebrow">SOBRE A iGREEN</p><h2>Conexões que fazem<br /><span>a vida acontecer.</span></h2></div><div><p className="about-lead">Tecnologia, serviços e oportunidades em um ecossistema que aproxima pessoas e soluções.</p><p>A iGreen integra diferentes soluções para acompanhar as necessidades de pessoas e empresas. Da energia à conectividade, cada conexão abre uma nova possibilidade para o seu dia a dia.</p><a href="https://igreenenergy.com.br" target="_blank" rel="noopener noreferrer" className="text-link">Conheça o site institucional <ArrowUpRight size={18} /></a></div></div><div className="container about-values"><span><Leaf size={22} /> Sustentabilidade</span><span><Network size={22} /> Conexão</span><span><Zap size={22} /> Tecnologia</span></div></section>
+      <section id="expansao" className="container section-space"><div className="expansion-banner"><div><p className="eyebrow">EXPANSÃO iGREEN</p><h2>Seu próximo passo<br />pode ser uma <span>nova conexão.</span></h2><p>Conheça o modelo de negócio iGreen e as possibilidades de atuar como licenciado. Uma conversa pode abrir novos caminhos.</p><button type="button" className="button primary" onClick={() => setSelected(solutions.find(s => s.id === "expansao-igreen") ?? null)}>Quero conhecer a oportunidade <ArrowUpRight size={20} /></button></div><div className="expansion-art" aria-hidden="true"><Network size={130} strokeWidth={0.7} /><span>IDEIAS. PESSOAS. POSSIBILIDADES.</span></div></div></section>
+      <section id="contato" className="container contact-section"><div><p className="eyebrow">VAMOS NOS CONECTAR?</p><h2>Encontre a sua próxima solução.</h2><p>Clébio Freitas · Licenciado independente iGreen Energy</p></div><button type="button" className="button outline" onClick={() => setContactOpen(true)}>Fale com Clébio Freitas <ArrowUpRight size={20} /></button></section>
+    </main>
+    <footer className="portal-footer"><div className="container footer-grid"><div><Brand /><p>Conectando você a soluções<br />e novas oportunidades.</p></div><div><h3>Navegação</h3>{nav.map(([label,id]) => <a key={id} href={`#${id}`}>{label}</a>)}</div><div><h3>Soluções</h3>{solutions.map(s => "href" in s ? <a key={s.id} href={s.href} target="_blank" rel="noopener noreferrer">{s.title} ↗</a> : <button type="button" key={s.id} onClick={() => setSelected(s)}>{s.title}</button>)}</div><div><h3>Operação responsável</h3><p>Clébio Freitas<br />Licenciado independente<br />iGreen Energy</p><button type="button" className="text-link" onClick={() => setContactOpen(true)}>Informações de contato <ArrowUpRight size={16} /></button></div></div><div className="container footer-bottom"><span>© 2026 Clébio Freitas. Todos os direitos reservados.</span><span>Portal independente de licenciado. Não é o site oficial da iGreen.</span></div></footer>
+    <Dialog open={!!selected || contactOpen} onOpenChange={open => { if (!open) { setSelected(null); setContactOpen(false); } }}><DialogContent className="portal-dialog"><p className="eyebrow">{selected ? "CONEXÃO iGREEN" : "CONTATO"}</p><DialogTitle>{selected?.title ?? "Fale com Clébio Freitas"}</DialogTitle><DialogDescription>{selected?.description ?? "Clébio Freitas é o responsável por esta operação independente iGreen Energy."}</DialogDescription><div className="dialog-note"><strong>{selected ? "Em breve, mais sobre esta solução." : "Estamos preparando este canal."}</strong><p>{selected ? "A página dedicada e o atendimento desta solução serão disponibilizados na próxima etapa do portal." : "Os contatos e as redes sociais serão disponibilizados após a confirmação dos dados do licenciado."}</p></div><p className="dialog-footnote">Nesta prévia, não coletamos nem enviamos seus dados.</p></DialogContent></Dialog>
+  </div>;
 }
