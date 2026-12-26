@@ -10,6 +10,7 @@ import aqua from "@/assets/aqua.asset.json";
 import seguros from "@/assets/seguros.asset.json";
 import expansao from "@/assets/expansao.asset.json";
 import hero from "@/assets/hero.asset.json";
+import logo from "@/assets/igreen-logo.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
@@ -34,7 +35,7 @@ const solutions = [
 const nav = [["Soluções", "solucoes"], ["Sobre a iGreen", "sobre"], ["Seja um licenciado", "expansao"], ["Contato", "contato"]] as const;
 
 function Brand() {
-  return <div className="brand-text"><span>iGreen Energy</span><small>CLÉBIO FREITAS · LICENCIADO</small></div>;
+  return <div className="brand-text"><img src={logo.url} alt="iGreen Energy" width={1080} height={298} className="brand-logo" /><small>CLÉBIO FREITAS · LICENCIADO</small></div>;
 }
 function Index() {
   const [menuOpen, setMenuOpen] = useState(false);

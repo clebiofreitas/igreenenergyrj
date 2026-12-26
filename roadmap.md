@@ -3,5 +3,5 @@
 - [x] Conferir a prévia no computador e celular com imagens ilustrativas otimizadas.
 - [x] Validar navegação e manter Aqua somente como link externo.
 - [ ] Contato e redes sociais: aguardando dados de Clébio Freitas.
-- [ ] Logo oficial: aguardando arquivo original; identificação textual provisória, sem redesenhar a marca.
+- [x] Logo oficial recebido e aplicado no topo, rodapé e ícone da aba, preservando a arte original.
 - [ ] Aprovação da prévia: aguardando avaliação de Clébio Freitas.
