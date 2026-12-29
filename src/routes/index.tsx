@@ -354,7 +354,7 @@ function SolutionCard({
 }) {
   const Icon = solution.icon;
   const isExternal = solution.action.type === "external";
-  const href = isExternal ? solution.action.href : whatsAppUrl(solution.action.message);
+  const href = solution.action.type === "external" ? solution.action.href : whatsAppUrl(solution.action.message);
 
   return (
     <article
