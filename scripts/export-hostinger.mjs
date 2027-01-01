@@ -22,11 +22,14 @@ if (result.error || result.status !== 0) {
 const client = join(work, "dist/client");
 if (!existsSync(join(client, "index.html"))) throw new Error("Missing prerendered index.html");
 const html = readFileSync(join(client, "index.html"), "utf8");
-if (!html.includes("conecta pessoas") || !html.includes("Clébio Freitas")) {
+if (!html.includes("conecta pessoas") || !html.includes("ecossistema")) {
   throw new Error("Static HTML does not contain the portal content");
 }
 if (readdirSync(join(client, "images/conexoes")).filter(name => name.endsWith(".webp")).length !== 11) {
   throw new Error("Expected eleven connection images");
+}
+if (!existsSync(join(client, "images/institucional/sede.webp"))) {
+  throw new Error("Missing headquarters image");
 }
 // Only browser files go to public_html, never server code or source files.
 const destination = resolve(process.env["HOSTINGER_OUTPUT"] ?? join(root, "dist/hostinger"));

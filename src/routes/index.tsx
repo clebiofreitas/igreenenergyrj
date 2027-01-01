@@ -10,6 +10,7 @@ import {
   Menu,
   MessageCircle,
   Network,
+  Play,
   Smartphone,
   Wallet,
   X,
@@ -74,14 +75,16 @@ function WhatsAppLink({
   message = whatsappMessages.geral,
   children = "Falar no WhatsApp",
   label,
+  className = "button primary",
 }: {
   message?: string;
   children?: React.ReactNode;
   label?: string;
+  className?: string;
 }) {
   return (
     <a
-      className="button primary"
+      className={className}
       href={whatsAppUrl(message)}
       target="_blank"
       rel="noopener noreferrer"
@@ -93,6 +96,42 @@ function WhatsAppLink({
     </a>
   );
 }
+function VideoFacade({ title }: { title: string }) {
+  const [playing, setPlaying] = useState(false);
+  if (playing) {
+    return (
+      <iframe
+        className="hq-video"
+        src="https://www.youtube-nocookie.com/embed/88q9CjmxCOc?autoplay=1&rel=0"
+        title={title}
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowFullScreen
+      />
+    );
+  }
+  return (
+    <button
+      type="button"
+      className="hq-video-facade"
+      onClick={() => setPlaying(true)}
+      aria-label={`Assistir ao vídeo: ${title}`}
+    >
+      <img
+        src="/images/institucional/sede.webp"
+        alt="Fachada da nova sede da iGreen Energy"
+        width={640}
+        height={480}
+        loading="lazy"
+        className="hq-video-poster"
+      />
+      <span className="hq-play" aria-hidden="true">
+        <Play size={28} />
+      </span>
+      <span className="hq-video-label">Assistir ao vídeo de apresentação</span>
+    </button>
+  );
+}
+
 function Index() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [ready, setReady] = useState(false);
@@ -227,36 +266,11 @@ function Index() {
                 Conheça as conexões <ArrowRight size={20} />
               </a>
             </div>
-            <div className="app-card">
-              <Smartphone size={40} className="feature-icon" />
-              <p className="eyebrow">iGREEN CLUB</p>
-              <h3>
-                Suas conexões,
-                <br />
-                no mesmo aplicativo.
-              </h3>
-              <p>
-                Acompanhe contas, indicações e benefícios em um só lugar. O aplicativo reúne serviços do ecossistema,
-                com recursos conforme a solução contratada.
+            <div className="hq-media">
+              <VideoFacade title="iGreen: Aqui o futuro já está acontecendo." />
+              <p className="hq-caption">
+                Nova sede da iGreen Energy, em um espaço próprio de 3.000 m², apresentada no vídeo institucional.
               </p>
-              <div className="store-links">
-                <a
-                  className="button outline"
-                  href="https://apps.apple.com/br/app/igreen-club/id6444493340"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  App Store <ArrowUpRight size={18} />
-                </a>
-                <a
-                  className="button outline"
-                  href="https://play.google.com/store/apps/details?id=com.embarcadero.iGreenConnect&hl=pt_BR"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Google Play <ArrowUpRight size={18} />
-                </a>
-              </div>
             </div>
           </div>
         </section>
@@ -350,12 +364,33 @@ function Index() {
                     ))}
                   </ul>
                   <div className="solution-actions">
-                    <WhatsAppLink
-                      message={whatsappMessages[solution.message]}
-                      label={`Tenho interesse em ${solution.title}`}
-                    >
-                      TENHO INTERESSE
-                    </WhatsAppLink>
+                    {solution.action ? (
+                      <a
+                        className="button primary"
+                        href={solution.action.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {solution.action.label}
+                        <ArrowUpRight size={20} aria-hidden="true" />
+                      </a>
+                    ) : (
+                      <WhatsAppLink
+                        message={whatsappMessages[solution.message]}
+                        label={`Tenho interesse em ${solution.title}`}
+                      >
+                        TENHO INTERESSE
+                      </WhatsAppLink>
+                    )}
+                    {solution.action && (
+                      <WhatsAppLink
+                        className="button solution-secondary"
+                        message={whatsappMessages[solution.message]}
+                        label={`Falar no WhatsApp sobre ${solution.title}`}
+                      >
+                        Falar no WhatsApp
+                      </WhatsAppLink>
+                    )}
                     {solution.portal && (
                       <a
                         className="text-link aqua-link"
@@ -374,7 +409,7 @@ function Index() {
           <p className="source-note">
             Imagens conceituais ilustrativas, não representam modelos reais de equipamentos. Ofertas e benefícios
             dependem de disponibilidade, contrato e regras de cada solução. Energia exige triagem do consumo e análise
-            de enquadramento; não há desconto automático. No licenciamento, não há garantia de renda ou resultado.
+            de enquadramento; não há desconto automático.
           </p>
         </section>
         <section id="super-app" className="section-space super-app-section" aria-labelledby="app-title">

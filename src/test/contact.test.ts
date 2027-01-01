@@ -16,19 +16,50 @@ const expected = {
   "bess": "Olá! Tenho interesse na Conexão BESS e gostaria de entender como funciona o armazenamento de energia para empresas."
 } as const;
 
+const directLinks = {
+  "seguro": "https://seguros.igreenenergy.com.br?t=NEq9bx3o7dGmk4xskF5aRYfMPFEvPKdIWoV5Cvnkk4-y_x5-PtM",
+  "club": "https://club.igreenenergy.com.br/?ref=3a489c6a-1823-4c37-8331-ca034918b52f",
+  "expansao": "https://expansao.igreenenergy.com.br/?id=146265&checkout=true&tipolicenca=CONNECT"
+} as const;
+
+function byMessage(message: string) {
+  const solution = connections.find(item => item.message === message);
+  if (!solution) throw new Error(`Conexão ausente: ${message}`);
+  return solution;
+}
+
 describe("Atendimento das onze conexões", () => {
   for (const [key, message] of Object.entries(expected)) {
     it(`preserva número e mensagem fornecida para ${key}`, () => {
-      const solution = connections.find(item => item.message === key);
-      expect(solution).toBeDefined();
-      if (!solution) throw new Error("Conexão ausente");
+      const solution = byMessage(key);
       const url = new URL(whatsAppUrl(whatsappMessages[solution.message]));
       expect(url.origin).toBe("https://wa.me");
       expect(url.pathname).toBe("/5521970170553");
       expect(url.searchParams.get("text")).toBe(message);
     });
   }
+
   it("preserva o acesso independente à Aqua", () => {
-    expect(connections.find(item => item.message === "aqua")?.portal).toBe("https://wa-order-wizard.lovable.app");
+    expect(byMessage("aqua").portal).toBe("https://wa-order-wizard.lovable.app");
+  });
+
+  for (const [key, href] of Object.entries(directLinks)) {
+    it(`abre o link direto fornecido em ${key}`, () => {
+      const action = byMessage(key).action;
+      expect(action?.href).toBe(href);
+      expect(action?.label.trim().length).toBeGreaterThan(0);
+    });
+  }
+
+  it("remove o aviso de garantia de renda do cartão de licenciado", () => {
+    const solution = byMessage("expansao");
+    expect(solution.note).toBeUndefined();
+    expect(solution.details.join(" ")).not.toMatch(/garantia de renda/);
+  });
+
+  it("troca a frase de região pelo chamado ao WhatsApp no cartão de licenciado", () => {
+    const solution = byMessage("expansao");
+    expect(solution.details).toContain("Chame agora no WhatsApp e fale com um licenciado.");
+    expect(solution.details.join(" ")).not.toMatch(/da sua região/);
   });
 });

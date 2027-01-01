@@ -3,6 +3,7 @@ import { whatsappMessages } from "./contact";
 export type PortalSolution = {
   id: string; title: string; description: string; details: string[]; image: string;
   message: keyof typeof whatsappMessages; energy: boolean; note?: string; portal?: string;
+  action?: { label: string; href: string };
 };
 
 export const connections: PortalSolution[] = [
@@ -89,22 +90,29 @@ export const connections: PortalSolution[] = [
     ],
     "image": "/images/conexoes/conexao-seguros.webp",
     "message": "seguro",
-    "energy": false
+    "energy": false,
+    "action": {
+      "label": "Fazer cotação agora",
+      "href": "https://seguros.igreenenergy.com.br?t=NEq9bx3o7dGmk4xskF5aRYfMPFEvPKdIWoV5Cvnkk4-y_x5-PtM"
+    }
   },
   {
     "id": "conexao-expansao",
     "title": "Seja Um Licenciado",
-    "description": "Empreenda com a iGreen, você pode se tornar um licenciado autorizado e ser remunerado pelas conexões realizadas.",
+    "description": "Empreenda com a iGreen, torne-se um Licenciado Autorizado e seja remunerado pelas conexões realizadas.",
     "details": [
       "Empreenda com a iGreen.",
       "Torne-se um Licenciado Autorizado.",
       "Seja remunerado mensalmente pelas conexões realizadas.",
-      "Fale com um Licenciado Autorizado da sua região."
+      "Chame agora no WhatsApp e fale com um licenciado."
     ],
     "image": "/images/conexoes/conexao-expansao.webp",
     "message": "expansao",
     "energy": false,
-    "note": "Não há garantia de renda ou resultado. Consulte os critérios do plano de negócio."
+    "action": {
+      "label": "Quero ser um licenciado",
+      "href": "https://expansao.igreenenergy.com.br/?id=146265&checkout=true&tipolicenca=CONNECT"
+    }
   },
   {
     "id": "conexao-mob",
@@ -143,6 +151,10 @@ export const connections: PortalSolution[] = [
     "image": "/images/conexoes/igreen-club-plus.webp",
     "message": "club",
     "energy": false,
+    "action": {
+      "label": "Contratar agora",
+      "href": "https://club.igreenenergy.com.br/?ref=3a489c6a-1823-4c37-8331-ca034918b52f"
+    },
     "note": "O iGreen Club é gratuito para todos os clientes. O Club+ é a modalidade paga, com telemedicina."
   },
   {

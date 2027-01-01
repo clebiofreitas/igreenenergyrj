@@ -4,6 +4,11 @@
 - [x] Conferir onze mensagens, imagens, navegação e leitura no computador e celular.
 - [x] Conferir compilação de produção e preparar orientação de publicação na Hostinger.
 - [x] Gerar e testar pacote estático para public_html, preservando o portal.
+- [x] Aplicar foto real da nova sede com vídeo institucional na seção sobre a empresa.
+- [x] Incluir links diretos de cotação, contratação do Club+ e adesão de licenciado.
+- [x] Remover o aviso de garantia de renda e a frase "da sua região".
+- [x] Centralizar a última fileira de cartões da grade de soluções.
+- [x] Regenerar e testar o pacote estático para public_html com as novas mídias.
 - [ ] Validar publicação externa: depende de envio do pacote à conta Hostinger e endereço final.
 - [ ] Confirmar sincronização remota: depende de verificação do commit no GitHub após salvamento.
 - [ ] Aprovação da prévia: aguardando avaliação do responsável.

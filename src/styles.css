@@ -259,5 +259,25 @@ p { color:var(--muted-foreground); }
 .app-orbit-two { bottom:70px; left:0; }
 .footer-main > div:first-child { max-width:570px; }
 @media(hover:hover) and (prefers-reduced-motion:no-preference) { .solution-card:hover { transform:translateY(-6px); border-color:color-mix(in oklab,var(--primary) 45%,var(--border)); box-shadow:0 24px 44px color-mix(in oklab,var(--background) 80%,transparent); } }
-@media(max-width:1050px) { .solutions-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; } .super-app-grid { gap:30px; } .history-summary { gap:30px; } }
-@media(max-width:640px) { .solutions-grid { grid-template-columns:1fr; gap:24px; } .solutions-intro { font-size:18px; } .solution-body { padding-inline:8px; } .solution-body h3 { font-size:24px; } .solution-actions .button { font-size:17px; } .super-app-grid,.history-summary { grid-template-columns:1fr; gap:32px; } .app-concept { max-width:380px; width:100%; margin-inline:auto; } .phone-outline { width:220px; min-height:370px; } .app-orbit { padding:12px; font-size:12px; gap:8px; } .evolution-art { padding:30px; } }
+@media(max-width:1050px) { .solutions-grid { gap:24px; } .super-app-grid { gap:30px; } .history-summary { gap:30px; } }
+@media(max-width:640px) { .solutions-grid { gap:24px; } .solutions-intro { font-size:18px; } .solution-body { padding-inline:8px; } .solution-body h3 { font-size:24px; } .solution-actions .button { font-size:17px; } .super-app-grid,.history-summary { grid-template-columns:1fr; gap:32px; } .app-concept { max-width:380px; width:100%; margin-inline:auto; } .phone-outline { width:220px; min-height:370px; } .app-orbit { padding:12px; font-size:12px; gap:8px; } .evolution-art { padding:30px; } }
+
+/* Nova sede: foto real + vídeo institucional na seção sobre a empresa. */
+.hq-media { min-width:0; }
+.hq-video-facade { position:relative; display:block; width:100%; padding:0; overflow:hidden; border:1px solid var(--border); border-radius:18px; background:var(--card); cursor:pointer; }
+.hq-video-poster { display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; }
+.hq-video-facade::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,transparent 45%,color-mix(in oklab,var(--background) 82%,transparent)); }
+.hq-play { position:absolute; z-index:1; top:50%; left:50%; display:grid; place-items:center; width:74px; height:74px; border-radius:50%; color:var(--primary-foreground); background:var(--primary); transform:translate(-50%,-50%); box-shadow:0 18px 40px color-mix(in oklab,var(--background) 60%,transparent); }
+.hq-video-label { position:absolute; z-index:1; bottom:16px; left:16px; right:16px; font-size:15px; font-weight:600; color:var(--foreground); }
+.hq-video { display:block; width:100%; aspect-ratio:16/9; border:1px solid var(--border); border-radius:18px; }
+.hq-caption { margin-top:14px; font-size:17px; color:var(--muted-foreground); }
+
+/* Cartões com link direto: ação principal e apoio no WhatsApp. */
+.button.solution-secondary { margin-top:12px; min-height:auto; padding-block:13px; background:transparent; color:var(--primary); border:1px solid color-mix(in oklab,var(--primary) 40%,var(--border)); }
+.button.solution-secondary:hover { background:color-mix(in oklab,var(--primary) 10%,transparent); }
+
+/* Última fileira com dois cartões fica centralizada. */
+.solutions-grid { display:flex; flex-wrap:wrap; justify-content:center; gap:28px; }
+.solutions-grid > .solution-card { flex:0 1 calc((100% - 60px) / 3); }
+@media(max-width:1050px) { .solutions-grid { gap:24px; } .solutions-grid > .solution-card { flex-basis:calc((100% - 28px) / 2); } }
+@media(max-width:640px) { .solutions-grid { gap:24px; } .solutions-grid > .solution-card { flex-basis:100%; } }
