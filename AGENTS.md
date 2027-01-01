@@ -31,3 +31,6 @@ use the editor.
 
 ## Portable landing-page media
 - Keep the landing page’s production image references root-relative under public/images, with optimized real files committed; this lets external hosts serve the same media without the Lovable asset proxy.
+
+## External static export
+- Generate Hostinger's single-page static package separately with HOSTINGER_STATIC=1; keep the default Lovable server build unchanged because public_html cannot run the server.
