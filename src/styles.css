@@ -281,3 +281,48 @@ p { color:var(--muted-foreground); }
 .solutions-grid > .solution-card { flex:0 1 calc((100% - 60px) / 3); }
 @media(max-width:1050px) { .solutions-grid { gap:24px; } .solutions-grid > .solution-card { flex-basis:calc((100% - 28px) / 2); } }
 @media(max-width:640px) { .solutions-grid { gap:24px; } .solutions-grid > .solution-card { flex-basis:100%; } }
+
+/* Cartões na altura natural, alinhados pelo topo: sem sobra embaixo do botão. */
+.solutions-grid { align-items:flex-start; }
+
+/* Leitura confortável: cartões em coluna única também em tablets menores. */
+@media(max-width:1050px) { .solutions-grid > .solution-card { flex-basis:100%; max-width:720px; } }
+
+/* Tipografia mobile ampliada para leitura sem zoom, sem estourar a largura da tela. */
+@media(max-width:760px) {
+  body { font-size:19px; }
+  .container { width:calc(100% - 32px); }
+  h2 { font-size:clamp(1.875rem,6vw,2.5rem); }
+  h3 { font-size:23px; }
+  .eyebrow { font-size:14px; letter-spacing:.08em; }
+  .hero-description { font-size:21px; }
+  .hero-secondary { font-size:18px; }
+  .visual-top { font-size:16px; }
+  .visual-bottom p { font-size:14px; }
+  .visual-bottom strong { font-size:22px; }
+  .stats-panel span { font-size:18px; }
+  .source-note { font-size:17px; }
+  .section-lead { font-size:20px; }
+  .company-timeline p { font-size:19px; }
+  .recognition-list span { font-size:18px; }
+  .connection-trigger { font-size:21px; }
+  .connection-content { font-size:19px; }
+  .eligibility-note { font-size:18px; }
+  .closing-cta p:not(.eyebrow) { font-size:19px; }
+  .footer-main p { font-size:19px; }
+  .footer-bottom { font-size:16px; }
+  .solutions-intro { font-size:20px; }
+  .solution-body { padding:22px 12px 12px; }
+  .solution-body h3 { font-size:27px; }
+  .solution-body > p { font-size:19px; }
+  .solution-note { font-size:18px; }
+  .solution-benefits li { font-size:18px; }
+  .solution-actions .button { font-size:18px; }
+  .aqua-link { font-size:17px; }
+  .app-orbit { font-size:15px; }
+  .phone-outline > span:not(.phone-speaker) { font-size:18px; }
+  .phone-outline small { font-size:14px; }
+  .evolution-art span { font-size:14px; }
+  .hq-video-label { font-size:17px; }
+  .hq-caption { font-size:18px; }
+}

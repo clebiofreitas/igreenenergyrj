@@ -13,3 +13,6 @@
 - [ ] Confirmar sincronização remota: depende de verificação do commit no GitHub após salvamento.
 - [ ] Aprovação da prévia: aguardando avaliação do responsável.
 - [x] Confirmar Conexão Placas e preservar a Conexão Aqua independente.
+- [x] Ampliar as fontes no celular sem quebrar o texto e colocar os cartões em coluna única até tablets menores.
+- [x] Alinhar os cartões pelo topo, na altura natural, eliminando a sobra inferior.
+- [x] Regenerar e testar o pacote estático da Hostinger com a nova tipografia.
