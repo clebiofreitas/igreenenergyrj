@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Portable landing-page media
+- Keep the landing page’s production image references root-relative under public/images, with optimized real files committed; this lets external hosts serve the same media without the Lovable asset proxy.
