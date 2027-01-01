@@ -420,22 +420,7 @@ function Index() {
                 com planos a partir de R$ 19,90 por mês.
               </p>
               <div className="store-links">
-                <a
-                  className="button outline"
-                  href="https://apps.apple.com/br/app/igreen-club/id6444493340"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  App Store <ArrowUpRight size={18} />
-                </a>
-                <a
-                  className="button outline"
-                  href="https://play.google.com/store/apps/details?id=com.embarcadero.iGreenConnect&hl=pt_BR"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Google Play <ArrowUpRight size={18} />
-                </a>
+                <WhatsAppLink />
               </div>
             </div>
           </div>
@@ -461,22 +446,13 @@ function Index() {
             <p>Página independente de apresentação de soluções iGreen. Não é o site corporativo oficial da empresa.</p>
           </div>
           <div>
-            <strong>Clébio Freitas</strong>
-            <p>Licenciado iGreen Energy</p>
-            <a
-              href={whatsAppUrl(whatsappMessages.geral)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="footer-whatsapp"
-            >
-              <MessageCircle size={20} />
-              21 97017-0553 <ArrowUpRight size={18} />
-            </a>
+            <p>Licenciado autorizado · Ecossistema iGreen Energy</p>
+            <WhatsAppLink />
           </div>
         </div>
         <div className="container footer-bottom">
           <span>© 2027. Todos os direitos reservados.</span>
-          <span>Licenciado Autorizado · Ecossistema iGreen Energy</span>
+          <span>Licenciado autorizado · Ecossistema iGreen Energy</span>
         </div>
       </footer>
     </div>
